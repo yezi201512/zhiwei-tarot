@@ -123,7 +123,8 @@ flowchart LR
 │  │  └─ 塔羅終極指南.pdf
 │  ├─ source-texts/        # 本地私有，Git 忽略
 │  │  └─ manuale.txt
-│  └─ extracted-raw/       # 临时提取或 OCR，Git 忽略
+│  ├─ extracted-raw/       # 带页码或行号的原始文本、OCR，Git 忽略
+│  └─ extracted/           # 逐源提取记录：每份资料的牌义与解牌方法
 ├─ src/
 │  ├─ app/
 │  │  ├─ page.tsx
