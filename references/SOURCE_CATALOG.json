@@ -1,0 +1,172 @@
+{
+  "catalogVersion": "0.3",
+  "createdAt": "2026-08-10",
+  "rawFilePolicy": "private-local-only",
+  "sources": [
+    {
+      "id": "tarot-already",
+      "fileName": "其实你已经很塔罗了.pdf",
+      "sha256": "083e6285b31aad287586692a343b177ddbccb16cb74d952ff532fe5968d609f3",
+      "pageCount": 165,
+      "textPageCount": 165,
+      "textCoverage": 1.0,
+      "system": "rws-oriented",
+      "tier": "A",
+      "roles": ["base-card-meanings", "reversed-meanings", "contextual-reading"],
+      "limitations": ["case-stories-are-not-fixed-rules"],
+      "ingestionStatus": "ready-for-structured-extraction"
+    },
+    {
+      "id": "reversal-guide",
+      "fileName": "塔罗逆位精解.pdf",
+      "sha256": "8038c103205744c2858092e185f2a7e713bf13d429b23c2c594eb55f27b94d0e",
+      "pageCount": 95,
+      "textPageCount": 94,
+      "textCoverage": 0.9895,
+      "system": "rws-oriented",
+      "tier": "A",
+      "roles": ["reversal-theory", "reversal-mechanisms", "reversed-card-meanings"],
+      "limitations": ["layout-normalization-required"],
+      "ingestionStatus": "ready-for-structured-extraction"
+    },
+    {
+      "id": "seventy-eight-degrees-yinghao",
+      "fileName": "78度的智慧（英豪译）.pdf",
+      "sha256": "6bf6dd1e7124e4ba820cfea9c606db672ffe8c0b6cd555243da6538a9fdaffaf",
+      "pageCount": 75,
+      "textPageCount": 73,
+      "textCoverage": 0.9733,
+      "system": "rws-oriented",
+      "tier": "A-selected-sections",
+      "roles": ["selected-card-symbolism", "major-arcana-framework", "contextual-reading-method"],
+      "coveredStandaloneEntries": [
+        "the-fool",
+        "the-magician",
+        "the-high-priestess",
+        "the-chariot",
+        "strength",
+        "temperance",
+        "the-world",
+        "ace-of-wands",
+        "seven-of-wands",
+        "ten-of-wands",
+        "ace-of-cups",
+        "six-of-cups",
+        "two-of-pentacles",
+        "five-of-pentacles",
+        "seven-of-pentacles",
+        "ten-of-pentacles"
+      ],
+      "limitations": [
+        "compiled-selected-sections",
+        "incomplete-major-and-minor-arcana-coverage",
+        "no-standalone-swords-or-court-card-sections-detected",
+        "translation-normalization-required"
+      ],
+      "ingestionStatus": "ready-with-entry-level-scope-restriction"
+    },
+    {
+      "id": "white-paper-xingxiu",
+      "fileName": "塔罗白皮书 - 星宿.pdf",
+      "sha256": "cd72168c8488f268c4ee7602a346d9c477784b2b61e6bc4b1a2bc0db527fa55c",
+      "pageCount": 176,
+      "textPageCount": 176,
+      "textCoverage": 1.0,
+      "system": "rws-oriented",
+      "tier": "B",
+      "roles": ["visual-symbols", "elements", "numerology", "court-cards"],
+      "limitations": ["claim-level-corroboration-required", "history-and-astrology-require-review"],
+      "ingestionStatus": "ready-for-supplemental-extraction"
+    },
+    {
+      "id": "tarot-compendium",
+      "fileName": "塔罗全书.pdf",
+      "sha256": "2ca78ab6b65ea99e774104c9f5d95bd79b700ae01f1b2a389d6bd808519e53ce",
+      "pageCount": 404,
+      "textPageCount": 404,
+      "textCoverage": 1.0,
+      "system": "mixed-general",
+      "tier": "C",
+      "roles": ["gap-checking", "spread-terminology", "viewpoint-comparison"],
+      "limitations": ["mixed-methodology", "license-provenance-review-required", "not-a-canonical-source"],
+      "ingestionStatus": "manual-review-only"
+    },
+    {
+      "id": "intuitive-tarot",
+      "fileName": "直觉式塔罗.pdf",
+      "sha256": "f98f7126ef7a356d8e4cd78f19b261483848a856a788f666fffa8795ed30affb",
+      "pageCount": 100,
+      "textPageCount": 14,
+      "textCoverage": 0.14,
+      "system": "thoth-oriented",
+      "tier": "C-method-only",
+      "roles": ["intuitive-reading-method", "projection-awareness"],
+      "limitations": ["exclude-card-meanings-from-rws", "pages-15-100-require-ocr"],
+      "ingestionStatus": "defer-ocr"
+    },
+    {
+      "id": "ultimate-guide-tarot-liz-dean",
+      "fileName": "塔羅終極指南.pdf",
+      "sha256": "d02f85fe2902a3242722049317c1b9aa64e9feedc2e62fb2a0a885dcee9582e8",
+      "pageCount": 243,
+      "textPageCount": 0,
+      "textCoverage": 0.0,
+      "encrypted": true,
+      "system": "universal-waite-rws-compatible",
+      "tier": "A-after-ocr",
+      "roles": [
+        "complete-card-coverage",
+        "visual-symbols",
+        "upright-and-reversed-meanings",
+        "occult-correspondences",
+        "spreads"
+      ],
+      "limitations": [
+        "image-only-scan",
+        "ocr-and-page-level-review-required",
+        "traditional-chinese-normalization-required",
+        "optional-occult-fields-must-remain-separate",
+        "license-provenance-review-required",
+        "do-not-publish-scanned-pages"
+      ],
+      "ingestionStatus": "blocked-on-ocr-and-license-review"
+    },
+    {
+      "id": "tarot-sunflower-manuale",
+      "fileName": "manuale.txt",
+      "internalTitle": "塔罗葵花宝典选编",
+      "sha256": "cbb9049aaee9ae5b78620400e4bab6c669dfad9e97e35b77ca39a60bffb0450d",
+      "encoding": "gb18030",
+      "lineCount": 1329,
+      "nonEmptyLineCount": 700,
+      "characterCount": 68902,
+      "system": "rws-oriented",
+      "tier": "B-partial",
+      "coveredStandaloneEntryCount": 70,
+      "partialEntryCount": 16,
+      "missingStandaloneEntries": [
+        "page-of-wands",
+        "knight-of-wands",
+        "queen-of-wands",
+        "king-of-wands",
+        "page-of-swords",
+        "knight-of-swords",
+        "queen-of-swords",
+        "king-of-swords"
+      ],
+      "roles": [
+        "card-meaning-supplement",
+        "question-formulation",
+        "time-handling",
+        "spread-methods"
+      ],
+      "limitations": [
+        "incomplete-court-card-coverage",
+        "sixteen-entries-explicitly-partial",
+        "source-edition-and-license-review-required",
+        "term-normalization-required"
+      ],
+      "ingestionStatus": "ready-for-supplemental-extraction"
+    }
+  ]
+}

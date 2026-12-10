@@ -1,0 +1,31 @@
+{
+  "type": "object",
+  "description": "route_question 的输出：判断问题是否适合单张牌快速问答。",
+  "additionalProperties": false,
+  "required": ["route", "reasonCode", "reason"],
+  "properties": {
+    "route": {
+      "type": "string",
+      "enum": ["quick", "suggest_deep", "safety_hold"],
+      "description": "路由结果。"
+    },
+    "reasonCode": {
+      "type": "string",
+      "enum": [
+        "focused",
+        "multiple_questions",
+        "complex_relationship",
+        "multi_stage",
+        "option_comparison",
+        "context_heavy",
+        "high_stakes",
+        "immediate_danger"
+      ],
+      "description": "作出该路由判断的主要原因类别。"
+    },
+    "reason": {
+      "type": "string",
+      "description": "供系统记录或界面辅助说明的简短原因。"
+    }
+  }
+}

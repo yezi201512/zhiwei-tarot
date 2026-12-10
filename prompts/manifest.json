@@ -1,0 +1,54 @@
+{
+  "bundleId": "zhiwei-tarot-prompts",
+  "bundleVersion": "0.2.0",
+  "language": "zh-CN",
+  "assemblyOrder": [
+    "core",
+    "persona",
+    "task",
+    "runtimeContext",
+    "structuredOutputSchema"
+  ],
+  "core": {
+    "id": "zhiwei-core",
+    "version": "0.3.0",
+    "path": "core/system.md"
+  },
+  "defaultPersonaId": "zhiwei-infj-v1",
+  "personas": {
+    "zhiwei-infj-v1": {
+      "version": "1.0.0",
+      "path": "personas/infj.md"
+    }
+  },
+  "tasks": {
+    "route_question": {
+      "version": "1.0.0",
+      "path": "tasks/route-question.md",
+      "usesPersona": false,
+      "schemaId": "route-question.v1",
+      "schemaPath": "schemas/route-question.v1.json"
+    },
+    "refine_question": {
+      "version": "1.0.0",
+      "path": "tasks/refine-question.md",
+      "usesPersona": true,
+      "schemaId": "refine-question.v1",
+      "schemaPath": "schemas/refine-question.v1.json"
+    },
+    "interpret_reading": {
+      "version": "1.0.0",
+      "path": "tasks/interpret-reading.md",
+      "usesPersona": true,
+      "schemaId": "interpret-reading.v1",
+      "schemaPath": "schemas/interpret-reading.v1.json"
+    },
+    "handle_follow_up": {
+      "version": "1.0.0",
+      "path": "tasks/handle-follow-up.md",
+      "usesPersona": true,
+      "schemaId": "handle-follow-up.v1",
+      "schemaPath": "schemas/handle-follow-up.v1.json"
+    }
+  }
+}

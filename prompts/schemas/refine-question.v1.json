@@ -1,0 +1,27 @@
+{
+  "type": "object",
+  "description": "refine_question 的输出：整理后的问题，或继续整理前需要的澄清问题。",
+  "additionalProperties": false,
+  "required": ["status", "normalizedQuestion", "clarifyingQuestions", "preservedIntent"],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["ready", "needs_clarification", "safety_hold"],
+      "description": "问题整理的状态。"
+    },
+    "normalizedQuestion": {
+      "type": ["string", "null"],
+      "description": "可供用户确认的问题；尚不能形成时为 null。"
+    },
+    "clarifyingQuestions": {
+      "type": "array",
+      "maxItems": 3,
+      "items": { "type": "string" },
+      "description": "澄清问题；不需要时为空数组。"
+    },
+    "preservedIntent": {
+      "type": ["string", "null"],
+      "description": "一句话说明保留了用户的哪个核心意图；status 为 safety_hold 时为 null。"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+# Private source books and raw extraction artifacts
+/references/source-pdfs/
+/references/source-texts/
+/references/extracted-raw/
+
+# Local secrets
+.env
+.env.local
+.env.*.local

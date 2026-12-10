@@ -1,0 +1,126 @@
+{
+  "type": "object",
+  "description": "interpret_reading 的输出：牌面冻结后的正式解读。",
+  "additionalProperties": false,
+  "required": [
+    "directAnswer",
+    "overallTendency",
+    "cardReadings",
+    "connections",
+    "keyVariables",
+    "conclusion",
+    "groundedSuggestion",
+    "notices"
+  ],
+  "properties": {
+    "directAnswer": {
+      "type": "string",
+      "description": "先给用户的明确倾向。"
+    },
+    "overallTendency": {
+      "type": "object",
+      "description": "牌阵整体倾向的方向、强度和综合判断。",
+      "additionalProperties": false,
+      "required": ["direction", "strength", "summary"],
+      "properties": {
+        "direction": {
+          "type": "string",
+          "enum": ["favorable", "unfavorable", "mixed", "unclear"],
+          "description": "牌面支持的整体方向。"
+        },
+        "strength": {
+          "type": "string",
+          "enum": ["weak", "moderate", "strong"],
+          "description": "该方向的倾向强度。"
+        },
+        "summary": {
+          "type": "string",
+          "description": "一至数句综合判断。"
+        }
+      }
+    },
+    "cardReadings": {
+      "type": "array",
+      "description": "输入 cards 中每张牌各一项，顺序与输入一致。",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "cardId",
+          "position",
+          "orientation",
+          "roleInReading",
+          "evidence",
+          "interpretation"
+        ],
+        "properties": {
+          "cardId": {
+            "type": "string",
+            "description": "必须来自输入 cards。"
+          },
+          "position": {
+            "type": "string",
+            "enum": ["single", "past", "present", "future", "clarifier"],
+            "description": "必须来自输入 cards。"
+          },
+          "orientation": {
+            "type": "string",
+            "enum": ["upright", "reversed"],
+            "description": "必须来自输入 cards。"
+          },
+          "roleInReading": {
+            "type": "string",
+            "description": "这张牌在当前牌阵中的作用。"
+          },
+          "evidence": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "与结论有关的牌面依据。"
+          },
+          "interpretation": {
+            "type": "string",
+            "description": "结合问题与牌位的解读。"
+          }
+        }
+      }
+    },
+    "connections": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "牌之间最重要的强化、冲突、转折或发展关系；只有一张牌时为空数组。"
+    },
+    "keyVariables": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "可能改变结果或仍不确定的条件；没有时为空数组。"
+    },
+    "conclusion": {
+      "type": ["string", "null"],
+      "description": "不重复前文的综合收束；快速问答无需另作收束时为 null。"
+    },
+    "groundedSuggestion": {
+      "type": ["string", "null"],
+      "description": "确有牌面依据时给出的建议；否则为 null。"
+    },
+    "notices": {
+      "type": "array",
+      "description": "仅在适用时返回的提示；不适用时为空数组。",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "text"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["possibility", "professional_judgment", "uncertainty"],
+            "description": "提示类别。"
+          },
+          "text": {
+            "type": "string",
+            "description": "提示正文。"
+          }
+        }
+      }
+    }
+  }
+}

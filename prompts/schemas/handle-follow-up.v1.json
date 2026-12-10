@@ -1,0 +1,29 @@
+{
+  "type": "object",
+  "description": "handle_follow_up 的输出：直接回答追问，或申请一张目的明确的补充牌。",
+  "additionalProperties": false,
+  "required": ["decision", "reason", "answer", "clarifierQuestion", "clarifierPurpose"],
+  "properties": {
+    "decision": {
+      "type": "string",
+      "enum": ["answer_existing", "draw_clarifier", "safety_hold"],
+      "description": "对本次追问的处理方式。"
+    },
+    "reason": {
+      "type": "string",
+      "description": "作出该判断的原因。"
+    },
+    "answer": {
+      "type": ["string", "null"],
+      "description": "decision 为 answer_existing 时填写，否则为 null。"
+    },
+    "clarifierQuestion": {
+      "type": ["string", "null"],
+      "description": "decision 为 draw_clarifier 时填写的单一、未预设结果的问题，否则为 null。"
+    },
+    "clarifierPurpose": {
+      "type": ["string", "null"],
+      "description": "decision 为 draw_clarifier 时说明这张牌要补足哪一处信息，否则为 null。"
+    }
+  }
+}
