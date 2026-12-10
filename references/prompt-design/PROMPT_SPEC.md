@@ -83,7 +83,7 @@ core
 | `taskType` | 四个受支持任务之一 | 必须存在于 manifest |
 | `mode` | `quick`／`deep` | 路由确认后由应用决定 |
 | `question` | 原问题、已整理问题、可选背景 | 快速模式不得附带隐藏的深度背景 |
-| `spread` | `single_card`／`sacred_triangle`、牌位 | 由应用冻结 |
+| `spread` | `single_card`／`sacred_triangle`、牌位及其含义说明 | 由应用冻结；取自 `src/data/spreads/spreads.json` |
 | `cards` | ID、显示名、方向、牌位 | 模型不可写回或修改 |
 | `tarotKnowledge` | 本次相关牌义、符号、元素、来源引用 | 不传整本资料 |
 | `style` | persona ID／version、emoji、verbosity | 必须解析到已审核配置 |

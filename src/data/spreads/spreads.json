@@ -1,0 +1,28 @@
+{
+  "spreadsVersion": "0.1.0",
+  "spreads": [
+    {
+      "id": "single_card",
+      "nameZh": "单张牌",
+      "mode": "quick",
+      "positions": [
+        {"id": "single", "nameZh": "回应", "meaning": "对当前问题最直接的回应。"}
+      ]
+    },
+    {
+      "id": "sacred_triangle",
+      "nameZh": "圣三角",
+      "mode": "deep",
+      "positions": [
+        {"id": "past", "nameZh": "过去", "meaning": "与问题有关、已经发生并仍在起作用的背景或成因。"},
+        {"id": "present", "nameZh": "现在", "meaning": "问题当前的状态，以及此刻起主导作用的力量。"},
+        {"id": "future", "nameZh": "未来", "meaning": "按当前走向继续发展时较可能出现的趋势，不是确定的结果。"}
+      ]
+    }
+  ],
+  "clarifierPosition": {
+    "id": "clarifier",
+    "nameZh": "补充牌",
+    "meaning": "针对一次追问中指明的单一问题补充信息，不替代原牌阵中的任何一张。"
+  }
+}

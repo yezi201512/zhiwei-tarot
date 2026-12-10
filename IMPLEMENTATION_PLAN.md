@@ -1,7 +1,7 @@
 # 知微：实施计划
 
-> 版本：0.7  
-> 日期：2026-08-10  
+> 版本：0.8  
+> 日期：2026-12-10  
 > 目标：说明从需求文档到可运行原型的开展方式
 
 ## 1. 交付目标
@@ -81,6 +81,7 @@ flowchart LR
 ├─ PRODUCT_REQUIREMENTS.md
 ├─ USER_FLOWS.md
 ├─ IMPLEMENTATION_PLAN.md
+├─ DEVELOPMENT_PROCESS.md      # 推进方式、完成标准与文档缺口登记
 ├─ prompts/                    # 运行时 Prompt 唯一真源
 │  ├─ README.md
 │  ├─ manifest.json
@@ -194,7 +195,7 @@ MAX_FOLLOW_UPS=3
 
 ### 6.1 卡牌
 
-示例仅定义方向，最终字段以 PDF 分析为准：
+身份字段（ID、名称、花色、编号、宫廷身份、元素和别名）以 `src/data/cards/card-index.json` 为准；`cards.json` 按相同 ID 补充牌义，不重复定义身份字段。以下示例仅定义牌义部分的方向，最终字段在试提取后定稿：
 
 ~~~json
 {
@@ -219,7 +220,11 @@ MAX_FOLLOW_UPS=3
 }
 ~~~
 
-### 6.2 占卜草稿与模式状态
+### 6.2 牌阵
+
+牌阵和牌位定义在 `src/data/spreads/spreads.json`：`single_card` 含一个牌位 `single`，`sacred_triangle` 含 `past`、`present`、`future` 三个牌位，另有补充牌使用的 `clarifier` 牌位。每个牌位带一句含义说明，随牌阵一并注入模型，作为牌位解读的唯一依据；抽牌引擎只使用牌位 ID 和顺序。
+
+### 6.3 占卜草稿与模式状态
 
 ~~~json
 {
@@ -236,7 +241,7 @@ MAX_FOLLOW_UPS=3
 - `deepContext` 可以在切回快速档时保留在当前草稿中，但快速请求的服务端载荷必须排除该字段。
 - 抽牌开始后将 `modeLocked` 设为 `true`；已经产生牌面后不得通过切换模式改写本次占卜的牌数、牌位或额度。
 
-### 6.3 抽牌结果
+### 6.4 抽牌结果
 
 ~~~json
 {
@@ -247,7 +252,7 @@ MAX_FOLLOW_UPS=3
 }
 ~~~
 
-### 6.4 AI 结果
+### 6.5 AI 结果
 
 完整定义见 `prompts/schemas/interpret-reading.v1.json`，此处只列出骨架：
 
@@ -286,7 +291,7 @@ MAX_FOLLOW_UPS=3
 
 1. 已完成：检查文件、页数、目录、哈希和可提取性。
 2. 已完成：识别伟特／托特体系边界并为 8 份来源分配角色。
-3. 建立 78 张牌的 ID、统一中文术语和来源页码映射。
+3. 已完成：78 张牌的 ID 与统一中文术语（`src/data/cards/card-index.json`）。来源页码映射随逐牌提取建立。
 4. 按 `references/INGESTION_POLICY.md` 提取正逆位、符号、元素、数字与宫廷牌内容。
 5. 为扫描资料建立 OCR、繁简转换、页码保持和抽样校对流程。
 6. 为 `manuale.txt` 保留原始 GB18030 文件，提取时转换为 UTF-8 并标记不完整条目。
