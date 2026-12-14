@@ -1,3 +1,5 @@
+中文 | [English](README.en.md)
+
 # 知微
 
 > 从细微处见脉络，从牌阵中看未来
@@ -36,23 +38,6 @@
 │  └─ spreads/spreads.json   # 牌阵与牌位定义
 └─ scripts/                  # 资料整理脚本（Python 3.9+，只用标准库）
 ~~~
-
-## 不在仓库里的内容
-
-牌义资料来自多本塔罗书籍，授权范围尚未逐份核实。按 [`references/INGESTION_POLICY.md`](references/INGESTION_POLICY.md) 第 5 节，以下内容只保存在项目负责人本地，由 `.gitignore` 排除：
-
-- 原始 PDF、文本和抽取出的原文片段；
-- 由这些资料改写的逐源提取记录（`references/extracted/`）和并排比对结果（`references/compared/`）。
-
-所以 `scripts/` 下的脚本在一份新克隆的仓库里没有数据可处理。它们公开出来，是为了说明资料是怎样整理和校验的：
-
-| 脚本 | 作用 |
-|---|---|
-| `validate_extracted.py` | 检查提取记录的字段、牌 ID、定位范围、与原文的连续重合上限和篇幅比例 |
-| `merge_extracted.py` | 把分段提取的文件合并成正式文件，并列出未覆盖的牌 |
-| `compare_sources.py` | 生成比对输入、校验并排比对结果、渲染可读视图 |
-
-正式的牌库 `cards.json` 尚未生成。它由上述资料整理而成，在授权确认之前同样不会进入公开仓库（缺口 L5）。
 
 ## 参与
 
