@@ -8,12 +8,6 @@
 
 构建一个新的、移动端优先的知微 Web App 原型。原型在没有任何付费 API 的情况下可以通过 Mock 模式完整演示；配置真实 Key 后，可以切换为真实 AI 解读。
 
-项目目标路径：
-
-~~~text
-E:\Documents\ChatGPT\知微
-~~~
-
 ## 2. 推荐技术方案
 
 ### 2.1 应用
@@ -124,7 +118,8 @@ flowchart LR
 │  ├─ source-texts/        # 本地私有，Git 忽略
 │  │  └─ manuale.txt
 │  ├─ extracted-raw/       # 带页码或行号的原始文本、OCR，Git 忽略
-│  └─ extracted/           # 逐源提取记录：每份资料的牌义与解牌方法
+│  ├─ extracted/           # 逐源提取记录，本地保存，Git 忽略
+│  └─ compared/            # 并排比对结果，本地保存，Git 忽略
 ├─ src/
 │  ├─ app/
 │  │  ├─ page.tsx

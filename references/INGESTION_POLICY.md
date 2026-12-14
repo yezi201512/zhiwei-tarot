@@ -144,7 +144,7 @@ editorial
 ### 8.2 存放位置
 
 - 原始文本：`references/extracted-raw/<sourceId>.txt`，带 PDF 页码或 TXT 行号标记，不进入版本库。
-- 提取记录：`references/extracted/<sourceId>/`，按 `major.json`、`wands.json`、`cups.json`、`swords.json`、`pentacles.json` 和 `methods.json` 分文件。
+- 提取记录：`references/extracted/<sourceId>/`（只保存在本地，被 Git 忽略），按 `major.json`、`wands.json`、`cups.json`、`swords.json`、`pentacles.json` 和 `methods.json` 分文件。
 
 提取记录全部用自己的话概括，篇幅明显短于原文，不保留连续原文。具体的界线是：
 
@@ -204,7 +204,7 @@ editorial
 
 ## 9. 并排比对
 
-逐源提取并审阅之后，把各份资料的记录按牌、按方法领域并排，结果放在 `references/compared/`。记录格式、引用写法、各类资料的特殊处理和并入新资料的步骤都写在 `references/compared/README.md`，这里只规定原则：
+逐源提取并审阅之后，把各份资料的记录按牌、按方法领域并排，结果放在 `references/compared/`（只保存在本地，被 Git 忽略）。记录格式、引用写法、各类资料的特殊处理和并入新资料的步骤都写在 `references/compared/README.md`，这里只规定原则：
 
 - 只用提取记录里已有的说法，不加入比对者自己的知识，也不回原文重新提取。
 - 每个说法归为三类之一：至少两份资料都说的「一致」、只有一份资料说的「互补」、实质上不相容的「冲突」。措辞或详略不同不算冲突。
