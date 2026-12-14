@@ -25,7 +25,8 @@ references/
 ├─ source-pdfs/          # 本地私有原始 PDF，不进入 Git
 ├─ source-texts/         # 本地私有原始文本，不进入 Git
 ├─ extracted-raw/        # 带页码或行号的原始文本、OCR 结果，不进入 Git
-└─ extracted/            # 逐源提取记录：每份资料的牌义与解牌方法
+├─ extracted/            # 逐源提取记录：每份资料的牌义与解牌方法
+└─ compared/             # 并排比对结果：各资料的一致、互补与冲突
 ~~~
 
 `source-pdfs` 与 `source-texts` 中的文件只作为本地知识整理来源，不会被网页客户端访问，也不会随部署包发布。应用最终使用的是经过核对、改写并带来源位置的结构化牌库，而不是把整本资料直接交给模型。

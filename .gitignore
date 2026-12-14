@@ -1,9 +1,30 @@
-# Private source books and raw extraction artifacts
+# 私有资料：原始 PDF、文本和抽取出的原文，只保存在本地
 /references/source-pdfs/
 /references/source-texts/
 /references/extracted-raw/
 
-# Local secrets
+# 由授权未核实的资料改写或比对而成的数据，只保存在本地（见 DEVELOPMENT_PROCESS.md 缺口 L4）
+/references/extracted/
+/references/compared/
+
+# 本地密钥
 .env
 .env.local
 .env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Node.js / Next.js（应用代码接入后使用）
+node_modules/
+.next/
+out/
+coverage/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
